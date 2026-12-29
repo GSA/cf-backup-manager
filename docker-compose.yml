@@ -180,7 +180,7 @@ services:
       - "5432"
 
   s3:
-    image: minio/minio
+    image: cgr.dev/chainguard/minio@sha256:e8f093ed06f689c29bc6eb714971b0ccbf9134b564a8dea129df3d7acfad55ab
     command: server /data
     ports:
       - "9000:9000"

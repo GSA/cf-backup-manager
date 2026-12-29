@@ -68,3 +68,17 @@ jobs:
           cf_space: ${{ env.CF_SPACE }}
           cf_username: ${{ secrets.CF_SERVICE_USER }}
           cf_password: ${{ secrets.CF_SERVICE_AUTH }}
+
+  # GitHub disables scheduled workflows after 60 days of inactivity in public repos.
+  # Re-enabling this workflow weekly is intended to reset that timer.
+  # https://github.com/GSA/data.gov/issues/6623
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: keep the weekly backup schedule active
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable backup-s3.yml -R "$GITHUB_REPOSITORY"
